@@ -1,0 +1,34 @@
+# Ledger — matplotlib style (see STYLE.md)
+# White paper, grey structure, green-first series, red/yellow reserved for semantics.
+figure.facecolor: ffffff
+axes.facecolor: ffffff
+savefig.facecolor: ffffff
+savefig.dpi: 150
+
+font.family: sans-serif
+font.sans-serif: Segoe UI, Roboto, Helvetica Neue, Arial, DejaVu Sans
+font.size: 11
+text.color: 111417
+
+axes.edgecolor: c9c9c9
+axes.labelcolor: 55595e
+axes.titlesize: 14
+axes.titleweight: bold
+axes.titlecolor: 111417
+axes.grid: True
+axes.spines.top: False
+axes.spines.right: False
+grid.color: e2e2e2
+grid.linewidth: 0.8
+
+xtick.color: 55595e
+ytick.color: 55595e
+xtick.labelsize: 10
+ytick.labelsize: 10
+
+# green first; then greyscale; red/yellow only when they MEAN something
+axes.prop_cycle: cycler('color', ['107c41', '55595e', '8a8f94', 'c9c9c9', '111417', 'c62828', 'f2c744'])
+
+lines.linewidth: 2.0
+legend.frameon: False
+legend.fontsize: 10

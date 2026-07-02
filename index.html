@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ledger — dgoodenough's design system</title>
+<meta name="description" content="Design tokens and components for dgoodenough's data projects. Greyscale carries structure; color carries meaning." />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* specimen-page layout only — everything visual comes from tokens.css */
+  body { margin: 0; }
+  main { max-width: 920px; margin: 0 auto; padding: 0 20px 60px; }
+  header.page { border-bottom: 3px solid var(--band); padding: 28px 0 14px; margin-bottom: 8px; }
+  header.page h1 { margin: 0; font-size: 1.9rem; letter-spacing: -.5px; }
+  header.page p { margin: 6px 0 0; color: var(--ink-2); max-width: 62ch; }
+  section { margin-top: 34px; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  h2 + p { margin: 0 0 12px; color: var(--ink-2); font-size: var(--fs-small); max-width: 70ch; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .sw { border: 1px solid var(--grid); }
+  .sw i { display: block; height: 44px; }
+  .sw b { display: block; font-size: var(--fs-caption); padding: 4px 7px 1px; }
+  .sw span { display: block; font-size: var(--fs-caption); color: var(--ink-3); padding: 0 7px 5px; font-variant-numeric: tabular-nums; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .demo { border: 1px solid var(--grid); padding: 14px; }
+  .type-scale div { border-bottom: 1px dashed var(--grid); padding: 6px 0; }
+  .controls-demo > * { margin: 0 8px 8px 0; }
+  footer { margin-top: 48px; border-top: 1px solid var(--grid); padding-top: 12px; color: var(--ink-3); font-size: var(--fs-caption); }
+  @media (max-width: 700px) { .row2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="ledger">
+<main>
+  <header class="page">
+    <h1>Ledger</h1>
+    <p>The design system for <a href="https://github.com/dgoodenough">dgoodenough</a>'s data
+       projects. Greyscale carries structure; <b style="color:var(--pos)">color carries
+       meaning</b>. Built from four influences: Aligulac's dense tables, FiveThirtyEight's
+       headline numerals, McMaster-Carr's speed, and a lifetime of Excel.</p>
+  </header>
+
+  <section>
+    <h2>Principles</h2>
+    <table class="table-ledger" style="width:100%">
+      <tr><th style="width:32px">#</th><th>Rule</th><th>In practice</th></tr>
+      <tr><td class="num">1</td><td><b>Greyscale carries structure; color carries meaning.</b></td>
+          <td><span class="pos-fill" style="padding:1px 6px">green = have / happened</span>&nbsp;
+              <span class="neg-fill" style="padding:1px 6px">red = missing / never</span>&nbsp;
+              <span class="pend-fill" style="padding:1px 6px">yellow = pending / upcoming</span></td></tr>
+      <tr><td class="num">2</td><td><b>Tables are the first-class citizen.</b></td>
+          <td>Black header bands, real gridlines, right-aligned tabular numerals.</td></tr>
+      <tr><td class="num">3</td><td><b>Numbers are the headline.</b></td>
+          <td>Lead with the stat, big and bold; the sentence explains it.</td></tr>
+      <tr><td class="num">4</td><td><b>Speed is design.</b></td>
+          <td>System fonts, no frameworks, minimal DOM, static hosting.</td></tr>
+      <tr><td class="num">5</td><td><b>Density over whitespace.</b></td>
+          <td>Compact paddings; show the data, not the chrome.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Palette</h2>
+    <p>Greyscale for structure. Each semantic accent has a solid form (text, lines) and a
+       pale-fill form (cell backgrounds — Excel conditional formatting).</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <p>System sans stack — zero webfont latency. All numerals tabular.</p>
+    <div class="type-scale">
+      <div><span class="stat neg">15,641</span> <span class="stat-label">the 538-style headline stat (.stat)</span></div>
+      <div style="font-size:1.05rem;font-weight:700">Section heading — 1.05rem/700</div>
+      <div>Body — 14px/1.45. The quick brown fox jumps over 1,234,567 lazy dogs.</div>
+      <div style="font-size:var(--fs-small);color:var(--ink-2)">Secondary — 12px, --ink-2</div>
+      <div style="font-size:var(--fs-caption);color:var(--ink-3)">Caption/hint — 11px, --ink-3</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The ledger table</h2>
+    <p>The canonical artifact (after the collection tracker that started it): band header,
+       gridlines, zebra, conditional-formatting fills.</p>
+    <table class="table-ledger" style="width:100%">
+      <tr><th>YEAR</th><th class="num">Have</th><th class="num">Total</th><th class="num">%</th></tr>
+      <tr><td>2019</td><td class="num">66</td><td class="num">108</td><td class="num pos">61.1%</td></tr>
+      <tr><td>2020</td><td class="num">91</td><td class="num">130</td><td class="num pos">70.0%</td></tr>
+      <tr><td>2021</td><td class="num">58</td><td class="num">101</td><td class="num">57.4%</td></tr>
+      <tr><td>2022</td><td class="num">119</td><td class="num">124</td><td class="num pos">96.0%</td></tr>
+      <tr><td>2018</td><td class="num">0</td><td class="num">72</td><td class="num neg">0.0%</td></tr>
+      <tr><td>2023</td><td class="num">—</td><td class="num">—</td><td class="num pend">pending</td></tr>
+    </table>
+  </section>
+
+  <section class="row2">
+    <div class="demo">
+      <h2>Controls</h2>
+      <div class="controls-demo">
+        <button class="btn primary">Primary</button>
+        <button class="btn">Secondary</button>
+        <span class="chip">chip</span>
+        <br />
+        <input type="search" placeholder="Filter…" />
+        <select><option>Confederation, then rank</option></select>
+        <br />
+        <label><input type="checkbox" checked /> checkbox</label>
+        <input type="range" style="width:140px;vertical-align:middle" />
+      </div>
+      <h2 style="margin-top:18px">Data bar</h2>
+      <div class="bar" style="width:200px;margin:4px 0"><span style="width:78%"></span></div>
+      <div class="bar" style="width:200px"><span style="width:31%"></span></div>
+    </div>
+    <div class="demo">
+      <h2>Heatmap ramp</h2>
+      <p>Single-hue grey→green: more green = more of the thing. Never/absent = paper;
+         red fill = highlighted absence; yellow = upcoming.</p>
+      <canvas id="ramp" width="360" height="120" style="width:100%;max-width:360px"></canvas>
+    </div>
+  </section>
+
+  <footer>
+    Ledger · MIT · <a href="https://github.com/dgoodenough/style">github.com/dgoodenough/style</a> ·
+    first consumer: <a href="https://dgoodenough.github.io/national-team-grid/">FIFAGami</a>
+  </footer>
+</main>
+
+<script>
+  // palette swatches from the tokens themselves (single source of truth)
+  const tokens = [
+    ["--paper","paper"],["--paper-2","paper-2"],["--grid","grid"],["--grid-strong","grid-strong"],
+    ["--ink-3","ink-3"],["--ink-2","ink-2"],["--ink","ink"],["--band","band"],
+    ["--pos","pos"],["--pos-fill","pos-fill"],["--neg","neg"],["--neg-fill","neg-fill"],
+    ["--pend-solid","pend-solid"],["--pend-fill","pend-fill"],
+  ];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById("swatches").innerHTML = tokens.map(([v,n]) => {
+    const val = cs.getPropertyValue(v).trim();
+    return `<div class="sw"><i style="background:${val}"></i><b>${n}</b><span>${val}</span></div>`;
+  }).join("");
+
+  // mini heatmap in the ramp (same math as FIFAGami)
+  const RAMP = [[0,[238,242,239]],[0.3,[207,230,216]],[0.55,[143,200,168]],[0.8,[63,157,104]],[1,[11,107,56]]];
+  function ramp(t){for(let i=1;i<RAMP.length;i++){if(t<=RAMP[i][0]){const[a,c0]=RAMP[i-1],[b,c1]=RAMP[i],f=(t-a)/(b-a);
+    return `rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)).join(",")})`;}}return "rgb(11,107,56)";}
+  const cv=document.getElementById("ramp"),g=cv.getContext("2d"),N=12,cell=cv.width/N;
+  for(let r=0;r<4;r++)for(let c=0;c<N;c++){
+    const v=Math.random();
+    g.fillStyle = v<0.3 ? "#ffffff" : ramp((v-0.3)/0.7);
+    g.fillRect(c*cell,r*30,cell-1,29);
+    if(v<0.3&&Math.random()<0.15){g.fillStyle="#f2c744";g.fillRect(c*cell,r*30,cell-1,29);}
+  }
+</script>
+</body>
+</html>
