@@ -47,7 +47,8 @@ red/green conditional formatting are the visual mother tongue here.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` / `--paper-2` | `#ffffff` / `#f6f6f6` | page / panels+zebra |
+| `--paper` / `--paper-2` | `#ffffff` / `#f6f6f6` | the data sheet / zebra rows |
+| `--chrome` / `--chrome-2` | `#d2d5d8` / `#e6e8ea` | app background / control panels — **the sheet is white; the chrome is grey** (like a spreadsheet in its app), so full-bleed white never glares |
 | `--grid` / `--grid-strong` | `#e2e2e2` / `#c9c9c9` | hairlines / control borders |
 | `--ink` / `--ink-2` / `--ink-3` | `#111417` / `#55595e` / `#8a8f94` | text hierarchy |
 | `--band` / `--band-ink` | `#0b0b0c` / `#ffffff` | Excel header band |
