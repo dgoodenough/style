@@ -60,8 +60,10 @@
 
   <section>
     <h2>Palette</h2>
-    <p>Greyscale for structure. Each semantic accent has a solid form (text, lines) and a
-       pale-fill form (cell backgrounds — Excel conditional formatting).</p>
+    <p>Dark by default — the data glows against grey chrome. Greyscale for structure; each
+       semantic accent has a solid form (text, lines) and a fill form (cell backgrounds —
+       Excel conditional formatting). A "newsprint" light variant (<code>.ledger-light</code>)
+       exists for print-adjacent projects and is forced when printing.</p>
     <div class="swatches" id="swatches"></div>
   </section>
 
@@ -139,16 +141,18 @@
     return `<div class="sw"><i style="background:${val}"></i><b>${n}</b><span>${val}</span></div>`;
   }).join("");
 
-  // mini heatmap in the ramp (same math as FIFAGami)
-  const RAMP = [[0,[238,242,239]],[0.3,[207,230,216]],[0.55,[143,200,168]],[0.8,[63,157,104]],[1,[11,107,56]]];
+  // mini heatmap in the ramp (same math as FIFAGami; dark ramp — absence is the sheet)
+  const RAMP = [[0,[38,60,48]],[0.3,[43,90,61]],[0.55,[46,125,79]],[0.8,[58,169,103]],[1,[79,214,136]]];
   function ramp(t){for(let i=1;i<RAMP.length;i++){if(t<=RAMP[i][0]){const[a,c0]=RAMP[i-1],[b,c1]=RAMP[i],f=(t-a)/(b-a);
-    return `rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)).join(",")})`;}}return "rgb(11,107,56)";}
+    return `rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)).join(",")})`;}}return "rgb(79,214,136)";}
+  const sheet = cs.getPropertyValue("--paper").trim() || "#24272b";
+  const upc = cs.getPropertyValue("--pend-solid").trim() || "#d9ab26";
   const cv=document.getElementById("ramp"),g=cv.getContext("2d"),N=12,cell=cv.width/N;
   for(let r=0;r<4;r++)for(let c=0;c<N;c++){
     const v=Math.random();
-    g.fillStyle = v<0.3 ? "#ffffff" : ramp((v-0.3)/0.7);
+    g.fillStyle = v<0.3 ? sheet : ramp((v-0.3)/0.7);
     g.fillRect(c*cell,r*30,cell-1,29);
-    if(v<0.3&&Math.random()<0.15){g.fillStyle="#f2c744";g.fillRect(c*cell,r*30,cell-1,29);}
+    if(v<0.3&&Math.random()<0.15){g.fillStyle=upc;g.fillRect(c*cell,r*30,cell-1,29);}
   }
 </script>
 </body>

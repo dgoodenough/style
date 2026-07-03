@@ -10,7 +10,11 @@ red/green conditional formatting are the visual mother tongue here.
 
 ## Principles
 
-1. **Greyscale carries structure; color carries meaning.** The page is paper-white, ink-black,
+0. **Dark by default; newsprint for paper.** Screens get the dark theme — the data glows
+   against grey chrome. Print-adjacent projects (checklists, reports) use the `.ledger-light`
+   "newsprint" variant: warm greys, nothing brighter than off-white. Printing always forces
+   newsprint.
+1. **Greyscale carries structure; color carries meaning.** The page is dark chrome, light ink,
    and greys. Color appears only when it encodes something:
    **green = positive / have / happened** · **red = negative / missing / never** ·
    **yellow = pending / upcoming**. Each has a solid form (text, lines) and a pale-fill form
@@ -33,8 +37,8 @@ red/green conditional formatting are the visual mother tongue here.
   `.btn`, `.chip`, `.bar`).
 - **Canvas/SVG data viz:** read colors from the CSS custom properties where possible
   (`getComputedStyle`), so the viz re-themes with the tokens. Heatmaps use the single-hue
-  grey→green ramp (`#eef2ef → #cfe6d8 → #8fc8a8 → #3f9d68 → #0b6b38`); absence is paper-white,
-  highlighted absence is the red pale fill, upcoming is yellow.
+  green ramp (dark: `#263c30 → #4fd688`); absence is the sheet colour, highlighted absence is
+  a red fill, upcoming is yellow.
 - **Python charts:** `plt.style.use("ledger.mplstyle")` — white background, grey grid, green
   first series, greyscale for the rest, red/yellow reserved for semantics.
 - **Print (checklists, reports):** black on white only, band headers, hairline grids,
@@ -43,18 +47,22 @@ red/green conditional formatting are the visual mother tongue here.
 - **READMEs:** lead with the headline stat, use tables over prose lists, link the live page
   first.
 
-## Tokens quick reference
+## Tokens quick reference (dark defaults · newsprint variant in parentheses)
 
-| Token | Value | Use |
+| Token | Dark (default) | Use |
 | --- | --- | --- |
-| `--paper` / `--paper-2` | `#ffffff` / `#f6f6f6` | the data sheet / zebra rows |
-| `--chrome` / `--chrome-2` | `#d2d5d8` / `#e6e8ea` | app background / control panels — **the sheet is white; the chrome is grey** (like a spreadsheet in its app), so full-bleed white never glares |
-| `--grid` / `--grid-strong` | `#e2e2e2` / `#c9c9c9` | hairlines / control borders |
-| `--ink` / `--ink-2` / `--ink-3` | `#111417` / `#55595e` / `#8a8f94` | text hierarchy |
-| `--band` / `--band-ink` | `#0b0b0c` / `#ffffff` | Excel header band |
-| `--pos` / `--pos-fill` | `#107c41` / `#d9f0e3` | green: have/happened (also `--accent`) |
-| `--neg` / `--neg-fill` | `#c62828` / `#fbe3e1` | red: missing/never |
-| `--pend` / `--pend-fill` / `--pend-solid` | `#9a7b00` / `#fff3bf` / `#f2c744` | yellow: pending |
+| `--paper` / `--paper-2` | `#24272b` / `#2a2e33` (`#edebe4` / `#e2dfd7`) | the data sheet / zebra rows |
+| `--chrome` / `--chrome-2` | `#17191c` / `#1f2226` (`#c6c3bc` / `#d6d3cb`) | app background / control panels — the sheet sits a step above the chrome |
+| `--grid` / `--grid-strong` | `#33373d` / `#454a52` | hairlines / control borders |
+| `--ink` / `--ink-2` / `--ink-3` | `#e7eaf0` / `#9aa3b2` / `#6d7480` | text hierarchy |
+| `--band` / `--band-ink` | `#000000` / `#ffffff` | Excel header band (black in both themes) |
+| `--pos` / `--pos-fill` | `#4fd688` / `#1d3a2a` (`#0f7040` / `#d3e6da`) | green: have/happened (also `--accent`) |
+| `--neg` / `--neg-fill` | `#ef6f64` / `#46211e` (`#b3362c` / `#f0d9d5`) | red: missing/never |
+| `--pend` / `--pend-fill` / `--pend-solid` | `#d9ab26` / `#3d3416` | yellow: pending |
+| `--*-fill-ink` | e.g. `#9fe8bf` on `--pos-fill` | text on a semantic fill |
 | `--font` | system sans stack | everything; `tabular-nums` on data |
+
+Heatmaps (dark): sheet `#24272b` for absence, ramp `#263c30 → #2b5a3d → #2e7d4f → #3aa967 →
+#4fd688` for presence — the data literally glows.
 
 First consumer: [FIFAGami](https://dgoodenough.github.io/national-team-grid/).
