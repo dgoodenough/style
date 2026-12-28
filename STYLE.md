@@ -39,6 +39,8 @@ red/green conditional formatting are the visual mother tongue here.
   (`getComputedStyle`), so the viz re-themes with the tokens. Heatmaps use the single-hue
   green ramp (dark: `#263c30 → #4fd688`); absence is the sheet colour, highlighted absence is
   a red fill, upcoming is yellow.
+- **Pageviews:** every live page carries the GoatCounter snippet from [`index.html`](index.html)
+  just before `</head>` (counts only, no cookies). For generated pages, put it in the template.
 - **Python charts:** `plt.style.use("ledger.mplstyle")` — white background, grey grid, green
   first series, greyscale for the rest, red/yellow reserved for semantics.
 - **Print (checklists, reports):** black on white only, band headers, hairline grids,
