@@ -21,6 +21,6 @@ yellow = pending/upcoming**, each with a solid and a pale-fill form. Everything 
 greyscale.
 
 Projects vendor a pinned copy of `tokens.css` (no runtime dependency on this repo).
-First consumer: [FIFAGami](https://dgoodenough.github.io/national-team-grid/).
+First consumer: [FIFAGami](https://dgoodenough.github.io/fifagami/).
 
 MIT License.

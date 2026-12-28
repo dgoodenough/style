@@ -65,4 +65,4 @@ red/green conditional formatting are the visual mother tongue here.
 Heatmaps (dark): sheet `#24272b` for absence, ramp `#263c30 → #2b5a3d → #2e7d4f → #3aa967 →
 #4fd688` for presence — the data literally glows.
 
-First consumer: [FIFAGami](https://dgoodenough.github.io/national-team-grid/).
+First consumer: [FIFAGami](https://dgoodenough.github.io/fifagami/).
