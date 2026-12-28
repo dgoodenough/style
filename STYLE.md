@@ -39,6 +39,8 @@ red/green conditional formatting are the visual mother tongue here.
   (`getComputedStyle`), so the viz re-themes with the tokens. Heatmaps use the single-hue
   green ramp (dark: `#263c30 → #4fd688`); absence is the sheet colour, highlighted absence is
   a red fill, upcoming is yellow.
+- **Pageviews:** every live page carries the GoatCounter snippet from [`index.html`](index.html)
+  just before `</head>` (counts only, no cookies). For generated pages, put it in the template.
 - **Python charts:** `plt.style.use("ledger.mplstyle")` — white background, grey grid, green
   first series, greyscale for the rest, red/yellow reserved for semantics.
 - **Print (checklists, reports):** black on white only, band headers, hairline grids,
@@ -65,4 +67,4 @@ red/green conditional formatting are the visual mother tongue here.
 Heatmaps (dark): sheet `#24272b` for absence, ramp `#263c30 → #2b5a3d → #2e7d4f → #3aa967 →
 #4fd688` for presence — the data literally glows.
 
-First consumer: [FIFAGami](https://dgoodenough.github.io/national-team-grid/).
+First consumer: [FIFAGami](https://dgoodenough.github.io/fifagami/).
